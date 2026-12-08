@@ -2,10 +2,10 @@
   <img src="https://skillicons.dev/icons?i=python" alt="Python" width="56" height="56">
 </p>
 
-<h1 align="center">PDF Intelligence Platform</h1>
+<h1 align="center">DocuLens AI</h1>
 
 <p align="center">
- AI powered workspace to extract, transform, understand, and ask questions about PDF documents with RAG pipeline.
+Combining OCR, Retrieval-Augmented Generation and comprehensive PDF processing in one platform. AI powered workspace to extract, transform, understand, and ask questions about PDF documents with RAG pipeline.
 </p>
 
 <p align="center">
