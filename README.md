@@ -1,105 +1,185 @@
-# PDF Intelligence Platform
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python" alt="Python" width="56" height="56">
+</p>
 
-A local-first Streamlit workspace for extracting, transforming, reviewing, and querying PDF documents. PDF operations run locally; optional OCR and RAG workflows use locally installed Tesseract and Ollama services.
+<h1 align="center">PDF Intelligence Platform</h1>
 
-## Project objectives
+<p align="center">
+  A local-first workspace to extract, transform, understand, and ask questions about PDF documents.
+</p>
 
-- Keep document processing and model inference on the user's machine.
-- Provide focused PDF extraction, manipulation, conversion, OCR, generation, and document-review workflows.
-- Make outputs downloadable and preserve page/document source metadata where supported.
-- Offer retrieval-grounded question answering across multiple uploaded PDFs.
-- Keep processing code separated from the Streamlit presentation layer and exercise it with automated tests.
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-a0d2eb?style=for-the-badge&logo=python&logoColor=222222" alt="Python 3.12"></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-UI-8458B3?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"></a>
+  <a href="https://pymupdf.readthedocs.io/"><img src="https://img.shields.io/badge/PyMuPDF-PDF%20processing-d0bdf4?style=for-the-badge" alt="PyMuPDF"></a>
+  <a href="https://github.com/facebookresearch/faiss"><img src="https://img.shields.io/badge/FAISS-Vector%20search-a28089?style=for-the-badge" alt="FAISS"></a>
+  <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama-Local%20inference-a0d2eb?style=for-the-badge" alt="Ollama"></a>
+  <a href="https://huggingface.co/"><img src="https://img.shields.io/badge/Hugging%20Face-Models-e5eaf5?style=for-the-badge" alt="Hugging Face"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8458B3?style=for-the-badge" alt="MIT License"></a>
+</p>
 
-## Key capabilities
+<p align="center">
+  <a href="https://github.com/gaxxtri/PDF-Intelligence-Platform">Repository</a>
+  &nbsp;·&nbsp;
+  <a href="docs/USER_GUIDE.md">User guide</a>
+  &nbsp;·&nbsp;
+  <a href="docs/ARCHITECTURE.md">Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="TEST_REPORT.md">Test report</a>
+</p>
 
-| Area | Features | Implementation status |
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Capabilities](#capabilities)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Screenshots](#screenshots)
+- [Installation on Windows](#installation-on-windows)
+- [Run the application](#run-the-application)
+- [Using the platform](#using-the-platform)
+- [Testing and verification](#testing-and-verification)
+- [Known limitations](#known-limitations)
+- [Documentation](#documentation)
+- [License and acknowledgements](#license-and-acknowledgements)
+
+## Overview
+
+PDF Intelligence Platform is a Python and Streamlit application for common PDF workflows, OCR, document review, PDF generation, and retrieval-augmented question answering over one or more uploaded documents. Processing and model inference are designed to run locally; OCR and answer generation require their respective local tools and models.
+
+### Project objectives
+
+- Bring practical PDF extraction, editing, conversion, and creation tools together in one interface.
+- Keep processing modular, with Streamlit pages calling dedicated backend modules.
+- Make outputs reviewable and downloadable, preserving document and page source information where available.
+- Support local OCR and source-grounded questions across multiple PDFs.
+
+### Example use cases
+
+- Extract text, images, tables, links, metadata, bookmarks, or annotations from reports.
+- Reorder, combine, split, watermark, protect, or compress PDFs.
+- Convert PDFs to text, DOCX, spreadsheets, HTML, and page images.
+- Review OCR output, heuristic invoice/receipt fields, and form data.
+- Generate reports, invoices, and fillable forms.
+- Build a temporary multi-document collection and ask cited questions about its contents.
+
+## Capabilities
+
+| Area | Implemented features | Status and caveats |
 |---|---|---|
-| PDF extraction | Text (single or multiple files), images, hyperlinks, tables, metadata, bookmarks, coordinates, vector graphics, annotations | Implemented; automated fixture coverage |
-| PDF manipulation | Merge, combine selected pages, split, remove/reorder/extract pages, rotate, crop, watermarks, password protection, compression | Implemented; automated fixture coverage |
-| PDF conversion | TXT, DOCX, Excel, CSV, HTML, PNG, JPEG | Implemented; DOCX layout fidelity is partial |
-| OCR | Printed/scanned PDF and image OCR, scanned-page detection, preprocessing, line-level TrOCR handwriting | Printed OCR tested with Tesseract; handwriting recognition is partial and needs real handwriting evaluation |
-| Document intelligence | Heuristic invoice/receipt extraction and correction, table export, PDF form inspection/filling | Invoice/receipt extraction is partial and requires human review |
-| PDF generation | Reports, invoices, fillable forms | Implemented; generated fixture coverage |
-| RAG assistant | Multi-PDF ingestion, OCR fallback, chunking, local embeddings, FAISS retrieval, Ollama answers, source citations, low-relevance refusal | Implemented; mock and local integration tests |
-| Dashboard | Session activity, local component status, module navigation, quick PDF text extraction/download | Implemented; Streamlit AppTest coverage |
+| **PDF extraction** | Text from one or multiple PDFs; embedded images; hyperlinks; tables; metadata; bookmarks; text coordinates; vector graphics; annotations | Available with previews or downloadable results |
+| **PDF manipulation** | Merge and combine; split; extract, remove, and reorder pages; rotate; crop; text/image watermarks; password permissions; compression | Available; PDF permission flags are not DRM |
+| **PDF conversion** | TXT, DOCX, Excel, CSV, HTML, PNG, and JPEG | DOCX structure is useful but page-layout fidelity is partial |
+| **Printed and scanned OCR** | Tesseract OCR for PDFs and images; scanned-page detection; preprocessing; OCR fallback for scanned pages during RAG ingestion | Requires Tesseract; recognition depends on scan quality and language data |
+| **Handwriting OCR** | Line-level TrOCR recognition from uploaded images or rendered PDF pages | Partial: line segmentation is heuristic, confidence is uncalibrated, and real handwriting accuracy is unverified |
+| **Document intelligence** | PDF form-field inspection/filling, table export, editable extraction results | Invoice and receipt parsing uses heuristics and needs human review |
+| **Invoice and receipt extraction** | Candidate fields and line items, OCR fallback for scanned pages, manual correction and JSON download | Partial for unusual or scanned layouts; synthetic fixtures do not establish real-world accuracy |
+| **PDF generation** | Reports, invoices, and interactive forms | Generated documents can be downloaded |
+| **Multi-document RAG** | Page-aware ingestion, OCR fallback, recursive chunking, Sentence Transformers embeddings, FAISS retrieval, local Ollama answers, source citations, low-relevance refusal | Collection and conversation are session-local; Ollama and model setup required |
+| **Dashboard and settings** | Ten navigation sections, upload activity, component status, quick text extraction, configuration information | Activity and collection state are session-local |
 
-See [FEATURE_STATUS.md](FEATURE_STATUS.md) for the full feature-by-feature inventory and test references.
+For the complete implementation inventory, see [FEATURE_STATUS.md](FEATURE_STATUS.md).
 
 ## Technology stack
 
-- Python 3.12 and Streamlit
-- PyMuPDF, pypdf, pdfplumber, pandas, ReportLab, python-docx, XlsxWriter, openpyxl
-- Tesseract OCR, pytesseract, OpenCV, Pillow
-- PyTorch, Transformers, SentencePiece, Sentence Transformers
-- FAISS CPU for vector similarity search
-- Ollama's local HTTP API, called through `requests`
-- pytest and Streamlit AppTest
+Badges below identify the technologies used by the current implementation; they are not claims of support for every version or deployment target.
 
-The Purple Frost theme uses the five required colors in [.streamlit/config.toml](.streamlit/config.toml) and [ui/theme.py](ui/theme.py). Inter is preferred when available locally; the app falls back to the browser's sans-serif fonts.
+### 1. Programming language
 
-## Screenshots
+[![Python](https://img.shields.io/badge/Python-3.12-a0d2eb?style=flat-square&logo=python&logoColor=222222)](https://www.python.org/)
 
-No final application screenshots are currently checked into the project. Test fixture images are not application screenshots, so no screenshot references are fabricated. See [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for a manual capture checklist.
+### 2. Frontend and UI
+
+[![Streamlit](https://img.shields.io/badge/Streamlit-UI-8458B3?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+
+### 3. PDF processing
+
+[![PyMuPDF](https://img.shields.io/badge/PyMuPDF-Rendering%20and%20extraction-d0bdf4?style=flat-square)](https://pymupdf.readthedocs.io/)
+[![pypdf](https://img.shields.io/badge/pypdf-PDF%20manipulation-a28089?style=flat-square)](https://pypi.org/project/pypdf/)
+[![pdfplumber](https://img.shields.io/badge/pdfplumber-Table%20extraction-e5eaf5?style=flat-square)](https://github.com/jsvine/pdfplumber)
+
+### 4. OCR and computer vision
+
+[![Tesseract](https://img.shields.io/badge/Tesseract-Printed%20OCR-a0d2eb?style=flat-square)](https://github.com/tesseract-ocr/tesseract)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Image%20preprocessing-8458B3?style=flat-square&logo=opencv&logoColor=white)](https://opencv.org/)
+[![Transformers](https://img.shields.io/badge/Transformers-TrOCR-d0bdf4?style=flat-square)](https://huggingface.co/docs/transformers)
+
+### 5. Document intelligence
+
+[![Heuristic extraction](https://img.shields.io/badge/Invoice%20and%20receipt-Heuristic%20extraction-a28089?style=flat-square)](#known-limitations)
+[![pypdf forms](https://img.shields.io/badge/PDF%20forms-Field%20inspection%20and%20filling-e5eaf5?style=flat-square)](https://pypi.org/project/pypdf/)
+
+### 6. RAG and vector search
+
+[![Sentence Transformers](https://img.shields.io/badge/Sentence%20Transformers-Embeddings-a0d2eb?style=flat-square)](https://www.sbert.net/)
+[![FAISS](https://img.shields.io/badge/FAISS-Vector%20index-8458B3?style=flat-square)](https://github.com/facebookresearch/faiss)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20hub-d0bdf4?style=flat-square)](https://huggingface.co/)
+
+### 7. Local LLM inference
+
+[![Ollama](https://img.shields.io/badge/Ollama-Local%20model%20API-a28089?style=flat-square)](https://ollama.com/)
+
+### 8. Data processing and export
+
+[![pandas](https://img.shields.io/badge/pandas-Tabular%20data-e5eaf5?style=flat-square&logo=pandas)](https://pandas.pydata.org/)
+[![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20generation-a0d2eb?style=flat-square)](https://www.reportlab.com/)
+[![python-docx](https://img.shields.io/badge/python--docx-DOCX%20export-8458B3?style=flat-square)](https://python-docx.readthedocs.io/)
+[![XlsxWriter](https://img.shields.io/badge/XlsxWriter-Excel%20export-d0bdf4?style=flat-square)](https://xlsxwriter.readthedocs.io/)
+
+### 9. Testing
+
+[![pytest](https://img.shields.io/badge/pytest-Automated%20tests-a28089?style=flat-square&logo=pytest&logoColor=white)](https://pytest.org/)
+[![Streamlit AppTest](https://img.shields.io/badge/Streamlit-AppTest-e5eaf5?style=flat-square&logo=streamlit)](https://docs.streamlit.io/develop/concepts/app-testing)
+
+The Purple Frost palette is **Ice Cold** `#a0d2eb`, **Freeze Purple** `#e5eaf5`, **Medium Purple** `#d0bdf4`, **Purple Pain** `#8458B3`, and **Heavy Purple** `#a28089`.
 
 ## Architecture
 
-The Streamlit entry point dispatches the selected sidebar section to a UI module. UI modules call the separate backend feature modules and use temporary directories for uploaded and generated working files. The RAG flow preserves document and page metadata through retrieval and citation rendering.
+The Streamlit interface dispatches to feature-specific UI pages and backend modules. OCR and document intelligence are separate workflows; RAG ingestion extracts page text and can call OCR for scanned pages. Retrieved chunks retain source metadata through answer generation and citation rendering.
 
 ```mermaid
-flowchart LR
-    User --> Streamlit[Streamlit app and UI]
-    Streamlit --> UI[ui/ page modules]
-    UI --> Processing[modules/ PDF, OCR, document intelligence]
-    UI --> RAG[modules/rag]
-    Processing --> Utilities[utils/ validation and temporary files]
-    RAG --> Embeddings[Sentence Transformers]
-    RAG --> Index[FAISS in session]
-    RAG --> Ollama[Local Ollama API]
-    UI --> Downloads[Streamlit previews and downloads]
+flowchart TD
+    User[User] --> UI[Streamlit UI and ten navigation sections]
+    UI --> PDF[PDF feature modules]
+    PDF --> Extraction[Extraction, manipulation, conversion, generation]
+    PDF --> OCR[Printed OCR and scanned-page detection]
+    PDF --> DI[Invoice, receipt, table, and form workflows]
+    UI --> Ingest[RAG PDF ingestion]
+    Ingest --> Text[Page text and source metadata]
+    Ingest -->|Scanned-page fallback when enabled| OCR
+    OCR --> Text
+    Text --> Chunk[Recursive chunking]
+    Chunk --> Embed[Sentence Transformers embeddings]
+    Embed --> FAISS[FAISS vector index]
+    Question[User question] --> Retrieve[Similarity retrieval and relevance threshold]
+    FAISS --> Retrieve
+    Retrieve -->|Relevant context| Ollama[Configured Ollama model]
+    Ollama --> Cite[Attach source and page citations]
+    Cite --> Answer[Cited answer in chat]
+    Retrieve -->|No relevant context| Refusal[Unavailable response without LLM call]
+    UI --> Output[Preview and Streamlit download]
+    Extraction --> Output
+    DI --> Output
+    Answer --> Output
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module responsibilities and detailed processing diagrams.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module responsibilities, data flow, and configuration details.
 
-Release notes and verification: [CHANGELOG.md](CHANGELOG.md), [TEST_REPORT.md](TEST_REPORT.md), and [FINAL_PROJECT_SUMMARY.md](FINAL_PROJECT_SUMMARY.md).
+## Screenshots
 
-## Project structure
-
-```text
-pdf_app/
-├── app.py
-├── config.py
-├── requirements.txt
-├── .env.example
-├── .streamlit/
-│   └── config.toml
-├── ui/                         # Dashboard, navigation, shared UI and feature pages
-├── modules/
-│   ├── extraction/
-│   ├── manipulation/
-│   ├── conversion/
-│   ├── ocr/
-│   ├── document_intelligence/
-│   ├── generation/
-│   └── rag/
-├── utils/                      # PDF validation, temporary files, logging and helpers
-├── tests/                      # Unit, integration and Streamlit AppTest coverage
-│   └── fixtures/               # Small synthetic PDF/image fixtures
-├── docs/                       # Architecture, user guide, testing and screenshots checklist
-├── data/
-│   ├── models/                 # Downloaded local model caches (ignored by Git)
-│   └── vector_store/           # Reserved for local vector data (ignored by Git)
-├── output/                     # Local output directory (ignored by Git)
-└── sample_documents/           # Optional user-provided documents
-```
-
-`config.py` creates the local data, output, model-cache, and vector-store directories when imported. Feature pages generally process files in temporary directories; the dashboard tracks only document names/sizes/timestamps in Streamlit session state.
+No final application screenshots are currently checked into the repository. Test fixture images are not UI screenshots, so no image previews are fabricated or linked here. The manual capture list is in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 
 ## Installation on Windows
 
-Open PowerShell and change to the project directory:
+### 1. Clone and create a virtual environment
+
+Use Python 3.12 and PowerShell:
 
 ```powershell
-Set-Location "$env:USERPROFILE\OneDrive\Desktop\pdf_app"
+git clone https://github.com/gaxxtri/PDF-Intelligence-Platform.git
+Set-Location PDF-Intelligence-Platform
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -107,29 +187,31 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-If PowerShell blocks activation, allow it for the current process only:
+If PowerShell blocks activation, enable it for this terminal process:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-You can run commands without activating the environment by using `.\.venv\Scripts\python.exe`.
+### 2. Install Tesseract OCR
 
-### Tesseract OCR
-
-Printed OCR and scanned-page OCR fallback require the Tesseract executable. Install the Windows build and verify it:
+Printed OCR and scanned-page OCR fallback require the Tesseract executable:
 
 ```powershell
 winget install --id UB-Mannheim.TesseractOCR --exact
 & "C:\Program Files\Tesseract-OCR\tesseract.exe" --version
 ```
 
-The app checks the configured `TESSERACT_CMD`, then the executable on `PATH`, then the standard Windows installation path. For a custom install, set `TESSERACT_CMD` in `.env` to the full executable path. OCR results depend on image quality, resolution, and installed language data.
+The app checks `TESSERACT_CMD`, then `PATH`, then the standard Windows installation path. For a custom location, set `TESSERACT_CMD` in `.env`, for example:
 
-### Ollama and llama3.2
+```dotenv
+TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe
+```
 
-RAG answer generation requires the Ollama service and an installed local model. Install Ollama, pull the default model, and verify it:
+### 3. Install Ollama and the chat model
+
+RAG answer generation uses the configured Ollama HTTP API. The default host is `http://localhost:11434`, and the default model is `llama3.2`.
 
 ```powershell
 winget install --id Ollama.Ollama --exact
@@ -137,23 +219,15 @@ ollama pull llama3.2
 ollama list
 ```
 
-Ollama normally starts its local service after installation. If the app reports that Ollama is unavailable, run `ollama serve` in a separate PowerShell window. Defaults are `OLLAMA_HOST=http://localhost:11434` and `OLLAMA_MODEL=llama3.2`.
+Ollama may start its service automatically. If it is not responding, run `ollama serve` in another PowerShell window.
 
-### Embedding model
+### 4. Embedding and handwriting models
 
-RAG uses `sentence-transformers/all-MiniLM-L6-v2`. The model is downloaded on first use and cached under `data/models/embeddings` by default. Change `EMBEDDING_MODEL` or `MODEL_CACHE_DIR` in `.env` to use another compatible model/cache location. The embedding model and vector index are local; the current UI collection is held in Streamlit session state and is not restored after the session ends.
+The default embedding model is `sentence-transformers/all-MiniLM-L6-v2`. It is downloaded on first use and cached under `data/models/embeddings`. Handwriting OCR uses `microsoft/trocr-small-handwritten`, cached under `data/models/handwriting`; model loading may download weights on first use and can be slow on CPU.
 
-To pre-download and check the embedding model:
+Available configuration variables are listed in [.env.example](.env.example): `OLLAMA_HOST`, `OLLAMA_MODEL`, `EMBEDDING_MODEL`, `TESSERACT_CMD`, `MODEL_CACHE_DIR`, and `HANDWRITING_MODEL`. Restart Streamlit after changing `.env`.
 
-```powershell
-.\.venv\Scripts\python.exe -c "from config import EMBEDDING_CACHE_DIR; from modules.rag.embeddings import EmbeddingModel; print(len(EmbeddingModel(cache_dir=EMBEDDING_CACHE_DIR).embed_query('local model check')))"
-```
-
-### Handwriting OCR model
-
-Handwriting OCR uses `microsoft/trocr-small-handwritten` with PyTorch, Transformers, and SentencePiece. Its first use downloads model files under `data/models/handwriting`; subsequent runs can use the local cache. The implementation selects CUDA when available and otherwise runs on CPU. CPU inference can be slow. This line-level model's confidence is not calibrated.
-
-## Launch the application
+## Run the application
 
 From the project directory:
 
@@ -161,26 +235,28 @@ From the project directory:
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit, normally `http://localhost:8501`. Use the sidebar to select any of the ten sections.
+Open the local address printed by Streamlit, normally `http://localhost:8501`.
 
-## Using the application
+## Using the platform
 
-- **Dashboard:** Drop a PDF for quick text extraction and download, view real session/index counts and local service status, or open a feature card. Session history records PDF names, sizes, and last-uploaded times, not file contents.
-- **PDF Extraction:** Select text, multiple-PDF text, images, hyperlinks, tables, metadata, bookmarks, coordinates, vector graphics, or annotations. Upload the requested PDF(s), inspect the result, and use the offered TXT/CSV/Excel/JSON/ZIP downloads.
-- **PDF Manipulation:** Choose an operation, upload the required PDF(s), set page/operation controls, run the action, preview where provided, and download the output. Security permissions are not strong DRM.
-- **PDF Conversion:** Select TXT, DOCX, Excel, CSV, HTML, or images; upload a PDF; choose pages if needed; convert and download. DOCX output is not guaranteed to preserve exact layout.
-- **OCR Processing:** Choose printed text, scanned PDF, or handwritten text. Upload a PDF or image. Printed/scanned OCR requires Tesseract; handwriting requires the TrOCR model. Review the output and download recognized text.
-- **Document Intelligence:** Choose invoice extraction, receipt extraction, tables to Excel, or PDF form fields. Review the extracted data and warnings. Invoice/receipt fields are heuristics; correct them before downloading the JSON.
-- **PDF Generation:** Choose Report, Invoice, or Blank form, complete the inputs, generate the document, and download the PDF.
-- **RAG Chat Assistant:** Upload one or more PDFs and build a collection. The app extracts text page-by-page, applies OCR fallback to detected scanned pages when available, and indexes chunks. Set chunk size/overlap and Top-K in the sidebar. Restrict question scope with the collection selector, then ask a question. Answers show retrieved document/page citations and expandable context; questions without sufficiently relevant sources are refused. Conversation and collection state are session-local.
-- **Settings:** Shows the environment variables used to configure local services. Edit `.env` and restart Streamlit to apply changes.
-- **About:** Summarizes the local-first design and processing caveats.
+| Section | Typical workflow |
+|---|---|
+| **Dashboard** | Upload a PDF for quick text extraction, view session activity and local component status, or open a feature card. |
+| **PDF Extraction** | Select text, multiple-PDF text, images, links, tables, metadata, bookmarks, coordinates, graphics, or annotations; inspect results and download supported formats. |
+| **PDF Manipulation** | Upload one or more PDFs, select an operation and page controls, run it, then download the resulting PDF or ZIP. |
+| **PDF Conversion** | Choose TXT, DOCX, Excel, CSV, HTML, or images; upload a PDF, optionally choose pages, convert, and download. |
+| **OCR Processing** | Choose printed text, scanned PDF, or handwriting; upload a PDF/image, run recognition, review output, and download text. |
+| **Document Intelligence** | Extract and review invoice/receipt candidates, export tables, or inspect/fill PDF form fields. Correct heuristic results before using them. |
+| **PDF Generation** | Enter report or invoice details, or define form fields; generate and download the PDF. |
+| **RAG Chat Assistant** | Upload multiple PDFs, build a collection, choose document scope and RAG settings, ask questions, and inspect cited source pages and retrieved context. |
+| **Settings** | Review environment variable names and default configuration; edit `.env` and restart the app to change settings. |
+| **About** | Review application purpose and processing caveats. |
 
-More detailed steps and all available operation choices are in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+RAG collections and chat history are held in Streamlit session state and are not restored in a later session. See the [step-by-step user guide](docs/USER_GUIDE.md).
 
-## Testing
+## Testing and verification
 
-Use the project virtual environment:
+Run the local checks from PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m compileall -q app.py config.py ui modules utils tests
@@ -188,7 +264,7 @@ Use the project virtual environment:
 .\.venv\Scripts\python.exe -m pytest tests\test_streamlit_app.py -q
 ```
 
-Opt-in live model checks require their local services/model caches:
+Live checks are opt-in and require local model services/caches:
 
 ```powershell
 $env:PDF_APP_RUN_LIVE_OLLAMA = "1"
@@ -198,41 +274,48 @@ $env:PDF_APP_RUN_LIVE_HANDWRITING = "1"
 .\.venv\Scripts\python.exe -m pytest tests\test_ocr.py::test_live_trocr_recognizes_generated_handwriting tests\test_streamlit_app.py::test_handwriting_ui_runs_local_model_and_offers_download -q
 ```
 
-The test fixtures are synthetic and intended to test code paths and expected output structures. They do **not** establish OCR, invoice/receipt, handwriting, or conversion accuracy on real-world documents. See [docs/TESTING.md](docs/TESTING.md) and [TEST_REPORT.md](TEST_REPORT.md) for the current run.
+### Latest verified results
+
+Validation on **2026-12-08** in the project environment:
+
+- Full suite: **74 passed, 3 skipped, 0 failed**.
+- Streamlit AppTest: **14 passed, 1 opt-in live test skipped**.
+- Live local model checks: **1 Ollama test and 2 TrOCR tests passed**.
+- Compilation, feature imports, exact palette assertion, and `pip check`: **passed**.
+- Fresh Streamlit startup health endpoint: **HTTP 200**.
+
+The standard suite skips opt-in live tests, which were run separately. OCR, invoice/receipt, handwriting, and conversion fixtures are synthetic and verify selected behavior and output structure; they do **not** establish accuracy on real-world documents. See [docs/TESTING.md](docs/TESTING.md) and [TEST_REPORT.md](TEST_REPORT.md) for details.
 
 ## Known limitations
 
-- Invoice and receipt extraction uses deterministic text/regex heuristics. It requires review and correction; real-document accuracy has not been established.
-- TrOCR is line-level, uses heuristic line segmentation, and has no calibrated confidence. Generated script-font tests are not human handwriting evaluation.
-- PDF-to-DOCX conversion cannot guarantee page layout, column, image placement, or typography fidelity.
-- Printed OCR quality depends on scan quality and Tesseract language configuration.
-- PDF permission restrictions may not be enforced by every reader and should not be treated as DRM.
-- Ollama, Tesseract, and model files are external local prerequisites; initial model downloads require network access and disk space.
-- The RAG conversation and in-memory collection are session-local; the vector store has backend save/load methods but the Streamlit workflow does not persist or restore the active collection.
-- No production authentication, multi-user isolation, or cloud storage is implemented.
-- No license file is currently included; add a license before redistributing the project.
+The following four areas remain **PARTIAL**:
 
-## Troubleshooting
+1. **DOCX layout fidelity:** text and useful structure are tested, but arbitrary page layout, columns, typography, and image placement are not guaranteed.
+2. **Invoice extraction:** heuristic parsing may need correction on unusual layouts and scanned invoices; scanned input depends on OCR. No representative real invoices were used for accuracy validation.
+3. **Receipt extraction:** heuristic parsing may need correction on unusual layouts and scanned receipts; scanned input depends on OCR. No representative real receipts were used for accuracy validation.
+4. **Real-world handwriting recognition:** the tested TrOCR path uses heuristic line segmentation and uncalibrated confidence. A generated script-font fixture is not human handwriting evaluation.
 
-| Symptom | Checks |
-|---|---|
-| Tesseract not found | Run `& "C:\Program Files\Tesseract-OCR\tesseract.exe" --version`; verify `TESSERACT_CMD` or `PATH`; restart Streamlit after editing `.env`. |
-| Ollama unavailable | Run `ollama list`; start `ollama serve`; verify `OLLAMA_HOST` and that the configured model is installed. |
-| Ollama has no models | Run `ollama pull llama3.2`; check `OLLAMA_MODEL` in `.env`. |
-| Embedding/model download fails | Check network access, model identifier and disk space; inspect `MODEL_CACHE_DIR`. Pre-download the embedding model with the command above. |
-| TrOCR fails to load | Confirm PyTorch, Transformers, and SentencePiece are installed; check network access or the local handwriting cache. The UI displays model-load errors. |
-| FAISS import fails | Use the project Python 3.12 virtual environment and reinstall `faiss-cpu` from `requirements.txt`. |
-| Invalid/encrypted PDF | Try a valid, readable PDF. Some operations cannot open encrypted files without a password. |
-| Test uses missing fixtures | Run `.\.venv\Scripts\python.exe tests\fixtures\generate_fixtures.py`. The checked-in lightweight fixtures may also be used directly. |
+Other considerations: printed OCR depends on scan quality and Tesseract language data; PDF permission restrictions are not DRM; model downloads require network access and disk space; there is no production authentication or multi-user isolation; active RAG collections are not persisted by the UI.
 
-## Future improvements
+## Documentation
 
-- Validate the heuristic extraction and OCR workflows against consented, representative real documents.
-- Improve DOCX layout/image-position recovery and add visual regression fixtures.
-- Add durable, per-user RAG collections/conversations with explicit storage controls.
-- Add optional document deletion/retention controls and UI progress for long-running local model operations.
-- Add packaging, license selection, and a documented release workflow after the repository remote is configured.
+- [Architecture](docs/ARCHITECTURE.md)
+- [User guide](docs/USER_GUIDE.md)
+- [Testing guide](docs/TESTING.md)
+- [Feature status](FEATURE_STATUS.md)
+- [Test report](TEST_REPORT.md)
+- [Changelog](CHANGELOG.md)
+- [Screenshot capture checklist](docs/SCREENSHOTS.md)
+- [Final project summary](FINAL_PROJECT_SUMMARY.md)
 
 ## License and acknowledgements
 
-There is no `LICENSE` file in the current project; licensing remains to be decided. The application uses open-source projects including Streamlit, PyMuPDF, pypdf, pdfplumber, Tesseract, PyTorch/Transformers, Sentence Transformers, FAISS, Ollama, pandas, and ReportLab. See their respective project licenses before redistribution.
+This project is distributed under the [MIT License](LICENSE), copyright © 2026 gaxxtri. See each dependency's own license for its terms.
+
+Built with Streamlit, PyMuPDF, pypdf, pdfplumber, Tesseract, OpenCV, PyTorch, Transformers, Sentence Transformers, FAISS, Ollama, pandas, and ReportLab.
+
+<p align="center">
+  Made for thoughtful, source-aware PDF workflows.
+  <br>
+  <a href="https://github.com/gaxxtri/PDF-Intelligence-Platform">PDF Intelligence Platform on GitHub</a>
+</p>
