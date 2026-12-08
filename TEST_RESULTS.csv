@@ -1,0 +1,61 @@
+Feature,Backend,UI,Test,Result
+Single-PDF text extraction,modules/extraction/text.py,PDF Extraction,tests/test_feature_extraction.py::test_text_pages_metadata_and_orientation,PASS
+Multiple-PDF text extraction,modules/extraction/text.py,PDF Extraction,tests/test_feature_extraction.py::test_multiple_pdf_text_extraction; tests/test_streamlit_app.py::test_multiple_pdf_extraction_ui,PASS
+Embedded image extraction and ZIP,modules/extraction/images.py,PDF Extraction,tests/test_feature_extraction.py::test_embedded_images_are_openable_and_zip_downloadable,PASS
+External and internal hyperlinks,modules/extraction/hyperlinks.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+Table extraction/cell values,modules/extraction/tables.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+Metadata extraction,modules/extraction/metadata.py,PDF Extraction,tests/test_feature_extraction.py::test_text_pages_metadata_and_orientation,PASS
+Bookmarks and destinations,modules/extraction/bookmarks.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+Text coordinates,modules/extraction/coordinates.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+Vector graphics,modules/extraction/graphics.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+Annotations/highlights,modules/extraction/annotations.py,PDF Extraction,tests/test_feature_extraction.py::test_tables_links_bookmarks_coordinates_graphics_annotations,PASS
+PDF merge,modules/manipulation/merge.py,PDF Manipulation,tests/test_manipulation.py::test_merge_split_rotate_remove; tests/test_streamlit_app.py::test_merge_ui_generates_download,PASS
+PDF split,modules/manipulation/split.py,PDF Manipulation,tests/test_manipulation.py::test_merge_split_rotate_remove,PASS
+Page removal,modules/manipulation/page_selection.py,PDF Manipulation,tests/test_manipulation.py::test_merge_split_rotate_remove,PASS
+Selected-page extraction,modules/manipulation/split.py,PDF Manipulation,tests/test_manipulation_extended.py::test_selected_pages_reorder_watermark_and_compression,PASS
+Custom page order,modules/manipulation/page_selection.py,PDF Manipulation,tests/test_manipulation_extended.py::test_selected_pages_reorder_watermark_and_compression,PASS
+Combine selected pages from PDFs,modules/manipulation/combine.py,PDF Manipulation,tests/test_manipulation_extended.py::test_combine_pages_from_multiple_documents,PASS
+Page rotation,modules/manipulation/rotate.py,PDF Manipulation,tests/test_manipulation.py::test_merge_split_rotate_remove,PASS
+Crop boundaries and output,modules/manipulation/crop.py,PDF Manipulation,tests/test_manipulation.py::test_merge_split_rotate_remove; tests/test_edge_cases.py::test_invalid_crop_bounds_are_rejected,PASS
+Text watermark,modules/manipulation/watermark.py,PDF Manipulation,tests/test_manipulation_extended.py::test_selected_pages_reorder_watermark_and_compression,PASS
+Image watermark,modules/manipulation/watermark.py,PDF Manipulation,tests/test_manipulation_extended.py::test_image_watermark_is_applied_only_to_selected_pages,PASS
+Encryption and permission bits,modules/manipulation/security.py,PDF Manipulation,tests/test_manipulation_extended.py::test_pdf_encryption_and_permissions,PASS
+Compression and input preservation,modules/manipulation/compression.py,PDF Manipulation,tests/test_manipulation_extended.py::test_selected_pages_reorder_watermark_and_compression; tests/test_edge_cases.py::test_source_pdfs_are_not_overwritten,PASS
+PDF to TXT,modules/conversion/to_txt.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_all_conversion_formats (page selection and page-labelled content),PASS
+PDF to DOCX,modules/conversion/to_docx.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_docx_preserves_complex_fixture_content_and_usable_structure; tests/test_conversion_and_generation_extended.py::test_all_conversion_formats; tests/test_streamlit_app.py::test_docx_conversion_ui_returns_download (synthetic headings/paragraphs/columns/table/image/page breaks and page selection),PARTIAL
+Tables to Excel,modules/conversion/to_excel.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_all_conversion_formats,PASS
+Tables to CSV,modules/conversion/to_csv.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_all_conversion_formats,PASS
+PDF to HTML,modules/conversion/to_html.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_all_conversion_formats (embedded SVG; semantic tables; page selection),PASS
+PDF pages to PNG/JPEG,modules/conversion/to_images.py,PDF Conversion,tests/test_conversion_and_generation_extended.py::test_all_conversion_formats,PASS
+Scanned-page detection,modules/ocr/scanned_pdf.py,OCR Processing,tests/test_ocr_extended.py::test_image_preprocessing_and_scanned_page_detection,PASS
+Printed OCR recognition,modules/ocr/printed_text.py,OCR Processing,tests/test_ocr_extended.py::test_printed_ocr_recognizes_scanned_fixture; Tesseract 5.4 actual scanned-PDF recognition,PASS
+OCR image upload,modules/ocr/printed_text.py,OCR Processing,tests/test_ocr_extended.py::test_printed_ocr_recognizes_generated_scan_image,PASS
+Missing-Tesseract error,modules/ocr/printed_text.py,OCR Processing,tests/test_ocr_extended.py::test_missing_tesseract_has_actionable_error; tests/test_streamlit_app.py::test_ocr_ui_runs_ocr_or_reports_missing_tesseract,PASS
+Handwriting recognition,modules/ocr/handwritten_text.py,OCR Processing,tests/test_ocr.py::test_live_trocr_recognizes_generated_handwriting; tests/test_streamlit_app.py::test_handwriting_ui_runs_local_model_and_offers_download (opt-in CPU TrOCR; synthetic script-font fixture only; no real handwriting sample),PARTIAL
+PDF report generation,modules/generation/reports.py,PDF Generation,tests/test_conversion_and_generation_extended.py::test_report_repeats_table_headers_and_numbers_every_page,PASS
+Invoice PDF generation,modules/generation/invoices.py,PDF Generation,tests/test_conversion_and_generation_extended.py::test_generated_pdfs_open_and_contain_requested_content,PASS
+Interactive form generation,modules/generation/forms.py,PDF Generation,tests/test_conversion_and_generation_extended.py::test_generated_pdfs_open_and_contain_requested_content,PASS
+Invoice extraction,modules/document_intelligence/invoice_extraction.py,Document Intelligence,tests/test_document_intelligence_extended.py::test_invoice_fields_and_line_items; test_invoice_alternate_labels_dates_currency_and_line_items; test_invoice_unusual_labels_amount_payable_and_multiple_items; test_missing_invoice_fields_are_reported_for_manual_review; test_scanned_invoice_fields_are_ocr_extracted; test_scanned_invoice_without_tesseract_is_flagged_for_manual_review; tests/test_streamlit_app.py::test_invoice_review_ui_offers_corrected_json_download (synthetic only; no real invoice available),PARTIAL
+Receipt extraction,modules/document_intelligence/receipt_extraction.py,Document Intelligence,tests/test_document_intelligence_extended.py::test_receipt_fields_and_line_items; test_receipt_alternate_date_currency_quantity_and_total; test_receipt_scanned_pdf_uses_ocr_without_mixing_tax_and_total; test_missing_receipt_fields_are_reported_for_manual_review; tests/test_streamlit_app.py::test_receipt_review_ui_exposes_subtotal_warning_and_corrected_json_download (synthetic only; no real receipt available),PARTIAL
+Table-to-Excel document workflow,modules/document_intelligence/table_to_excel.py,Document Intelligence,tests/test_document_intelligence_extended.py::test_document_tables_export,PASS
+PDF form field detection and filling,modules/document_intelligence/form_filling.py,Document Intelligence,tests/test_document_intelligence_extended.py::test_fillable_pdf_form,PASS
+Native PDF RAG ingestion,modules/rag/ingestion.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_ingestion_retrieval_persistence_and_document_filter,PASS
+OCR fallback during RAG ingestion,modules/rag/ingestion.py; modules/ocr/printed_text.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_scanned_pdf_ingestion_uses_real_ocr_fallback,PASS
+RAG chunking/overlap/metadata,modules/rag/chunking.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_chunk_overlap_and_page_metadata,PASS
+Sentence Transformer wrapper contract,modules/rag/embeddings.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_embedding_wrapper_with_local_model_adapter,PASS
+Sentence Transformer real local inference,modules/rag/embeddings.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_cached_minilm_embeddings_rank_faiss_results_and_preserve_sources (all-MiniLM-L6-v2; 384 dimensions),PASS
+FAISS indexing and persistence,modules/rag/vector_store.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_ingestion_retrieval_persistence_and_document_filter,PASS
+RAG retrieval and document filtering,modules/rag/retrieval.py; modules/rag/vector_store.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_ingestion_retrieval_persistence_and_document_filter,PASS
+RAG answer using mock LLM,modules/rag/qa.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_question_answering_citations_and_unknowns,PASS
+RAG citations and low-score refusal,modules/rag/citations.py; modules/rag/qa.py,RAG Chat Assistant,tests/test_rag_pipeline.py::test_question_answering_citations_and_unknowns,PASS
+Ollama availability/model detection,modules/rag/llm.py,RAG Chat Assistant,Live API responds; empty model list correctly marks configured model unavailable,PASS
+Ollama live answer generation,modules/rag/llm.py; modules/rag/qa.py,RAG Chat Assistant,tests/test_live_ollama.py::test_live_ollama_answers_with_citations_and_refuses_unknowns (real llama3.2 inference; citations and unknown refusal),PASS
+Invalid/empty/encrypted/corrupted PDFs,utils/validators.py; modules/extraction/text.py,PDF Extraction,tests/test_edge_cases.py::test_missing_corrupted_empty_and_encrypted_pdfs,PASS
+Large multi-page PDF,modules/extraction/text.py; modules/manipulation/compression.py,PDF Manipulation,tests/test_edge_cases.py::test_large_multipage_pdf_remains_extractable,PASS
+Streamlit startup/navigation,app.py; ui/sidebar.py,All pages,tests/test_streamlit_app.py::test_app_startup_and_all_navigation_pages,PASS
+Streamlit invalid upload handling,ui/extraction_ui.py,PDF Extraction,tests/test_streamlit_app.py::test_extraction_upload_reports_invalid_pdf,PASS
+Streamlit extraction output/download,ui/extraction_ui.py,PDF Extraction,tests/test_streamlit_app.py::test_extraction_upload_processes_pdf_and_shows_download,PASS
+Streamlit conversion output/download,ui/conversion_ui.py,PDF Conversion,tests/test_streamlit_app.py::test_conversion_button_processes_and_exposes_output,PASS
+Streamlit report output/download,ui/generation_ui.py,PDF Generation,tests/test_streamlit_app.py::test_report_generation_button_returns_download,PASS
+Streamlit corrected-invoice output,ui/document_ui.py,Document Intelligence,tests/test_streamlit_app.py::test_invoice_review_ui_offers_corrected_json_download,PASS
+
