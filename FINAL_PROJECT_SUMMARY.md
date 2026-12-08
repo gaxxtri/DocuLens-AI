@@ -25,7 +25,7 @@ Python 3.12, Streamlit, PyMuPDF, pypdf, pdfplumber, pandas, ReportLab, python-do
 
 - Replaced the project overview and setup guide in [README.md](README.md).
 - Added [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/TESTING.md](docs/TESTING.md), and [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
-- Added [CHANGELOG.md](CHANGELOG.md) and this release summary.
+- Added this release summary.
 - Refreshed [FEATURE_STATUS.md](FEATURE_STATUS.md), [TEST_REPORT.md](TEST_REPORT.md), and [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 - Updated `requirements.txt` based on imports and strengthened `.gitignore`.
 - Audited `.env.example`; it already contained only the six configuration keys with safe defaults/placeholders and required no change.

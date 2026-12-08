@@ -36,7 +36,6 @@
 - [Capabilities](#capabilities)
 - [Technology stack](#technology-stack)
 - [Architecture](#architecture)
-- [Screenshots](#screenshots)
 - [Installation on Windows](#installation-on-windows)
 - [Run the application](#run-the-application)
 - [Using the platform](#using-the-platform)
@@ -67,24 +66,22 @@ PDF Intelligence Platform is a Python and Streamlit application for common PDF w
 
 ## Capabilities
 
-| Area | Implemented features | Status and caveats |
-|---|---|---|
-| **PDF extraction** | Text from one or multiple PDFs; embedded images; hyperlinks; tables; metadata; bookmarks; text coordinates; vector graphics; annotations | Available with previews or downloadable results |
-| **PDF manipulation** | Merge and combine; split; extract, remove, and reorder pages; rotate; crop; text/image watermarks; password permissions; compression | Available; PDF permission flags are not DRM |
-| **PDF conversion** | TXT, DOCX, Excel, CSV, HTML, PNG, and JPEG | DOCX structure is useful but page-layout fidelity is partial |
-| **Printed and scanned OCR** | Tesseract OCR for PDFs and images; scanned-page detection; preprocessing; OCR fallback for scanned pages during RAG ingestion | Requires Tesseract; recognition depends on scan quality and language data |
-| **Handwriting OCR** | Line-level TrOCR recognition from uploaded images or rendered PDF pages | Partial: line segmentation is heuristic, confidence is uncalibrated, and real handwriting accuracy is unverified |
-| **Document intelligence** | PDF form-field inspection/filling, table export, editable extraction results | Invoice and receipt parsing uses heuristics and needs human review |
-| **Invoice and receipt extraction** | Candidate fields and line items, OCR fallback for scanned pages, manual correction and JSON download | Partial for unusual or scanned layouts; synthetic fixtures do not establish real-world accuracy |
-| **PDF generation** | Reports, invoices, and interactive forms | Generated documents can be downloaded |
-| **Multi-document RAG** | Page-aware ingestion, OCR fallback, recursive chunking, Sentence Transformers embeddings, FAISS retrieval, local Ollama answers, source citations, low-relevance refusal | Collection and conversation are session-local; Ollama and model setup required |
-| **Dashboard and settings** | Ten navigation sections, upload activity, component status, quick text extraction, configuration information | Activity and collection state are session-local |
+| Area | Implemented features |
+|---|---|
+| **PDF extraction** | Text from one or multiple PDFs; embedded images; hyperlinks; tables; metadata; bookmarks; text coordinates; vector graphics; annotations |
+| **PDF manipulation** | Merge and combine; split; extract, remove, and reorder pages; rotate; crop; text/image watermarks; password permissions; compression |
+| **PDF conversion** | TXT, DOCX, Excel, CSV, HTML, PNG, and JPEG |
+| **Printed and scanned OCR** | Tesseract OCR for PDFs and images; scanned-page detection; preprocessing; OCR fallback for scanned pages during RAG ingestion |
+| **Handwriting OCR** | Line-level TrOCR recognition from uploaded images or rendered PDF pages |
+| **Document intelligence** | PDF form-field inspection/filling, table export, editable extraction results |
+| **Invoice and receipt extraction** | Candidate fields and line items, OCR fallback for scanned pages, manual correction and JSON download |
+| **PDF generation** | Reports, invoices, and interactive forms |
+| **Multi-document RAG** | Page-aware ingestion, OCR fallback, recursive chunking, Sentence Transformers embeddings, FAISS retrieval, local Ollama answers, source citations, low-relevance refusal |
+| **Dashboard and settings** | Ten navigation sections, upload activity, component status, quick text extraction, configuration information |
 
 For the complete implementation inventory, see [FEATURE_STATUS.md](FEATURE_STATUS.md).
 
 ## Technology stack
-
-Badges below identify the technologies used by the current implementation; they are not claims of support for every version or deployment target.
 
 ### 1. Programming language
 
@@ -133,8 +130,6 @@ Badges below identify the technologies used by the current implementation; they 
 [![pytest](https://img.shields.io/badge/pytest-Automated%20tests-a28089?style=flat-square&logo=pytest&logoColor=white)](https://pytest.org/)
 [![Streamlit AppTest](https://img.shields.io/badge/Streamlit-AppTest-e5eaf5?style=flat-square&logo=streamlit)](https://docs.streamlit.io/develop/concepts/app-testing)
 
-The Purple Frost palette is **Ice Cold** `#a0d2eb`, **Freeze Purple** `#e5eaf5`, **Medium Purple** `#d0bdf4`, **Purple Pain** `#8458B3`, and **Heavy Purple** `#a28089`.
-
 ## Architecture
 
 The Streamlit interface dispatches to feature-specific UI pages and backend modules. OCR and document intelligence are separate workflows; RAG ingestion extracts page text and can call OCR for scanned pages. Retrieved chunks retain source metadata through answer generation and citation rendering.
@@ -166,10 +161,6 @@ flowchart TD
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module responsibilities, data flow, and configuration details.
-
-## Screenshots
-
-No final application screenshots are currently checked into the repository. Test fixture images are not UI screenshots, so no image previews are fabricated or linked here. The manual capture list is in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 
 ## Installation on Windows
 
@@ -274,18 +265,6 @@ $env:PDF_APP_RUN_LIVE_HANDWRITING = "1"
 .\.venv\Scripts\python.exe -m pytest tests\test_ocr.py::test_live_trocr_recognizes_generated_handwriting tests\test_streamlit_app.py::test_handwriting_ui_runs_local_model_and_offers_download -q
 ```
 
-### Latest verified results
-
-Validation on **2026-12-08** in the project environment:
-
-- Full suite: **74 passed, 3 skipped, 0 failed**.
-- Streamlit AppTest: **14 passed, 1 opt-in live test skipped**.
-- Live local model checks: **1 Ollama test and 2 TrOCR tests passed**.
-- Compilation, feature imports, exact palette assertion, and `pip check`: **passed**.
-- Fresh Streamlit startup health endpoint: **HTTP 200**.
-
-The standard suite skips opt-in live tests, which were run separately. OCR, invoice/receipt, handwriting, and conversion fixtures are synthetic and verify selected behavior and output structure; they do **not** establish accuracy on real-world documents. See [docs/TESTING.md](docs/TESTING.md) and [TEST_REPORT.md](TEST_REPORT.md) for details.
-
 ## Known limitations
 
 The following four areas remain **PARTIAL**:
@@ -304,7 +283,6 @@ Other considerations: printed OCR depends on scan quality and Tesseract language
 - [Testing guide](docs/TESTING.md)
 - [Feature status](FEATURE_STATUS.md)
 - [Test report](TEST_REPORT.md)
-- [Changelog](CHANGELOG.md)
 - [Screenshot capture checklist](docs/SCREENSHOTS.md)
 - [Final project summary](FINAL_PROJECT_SUMMARY.md)
 
