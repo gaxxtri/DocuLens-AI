@@ -5,7 +5,7 @@
 <h1 align="center">PDF Intelligence Platform</h1>
 
 <p align="center">
-  Workspace to extract, transform, understand, and ask questions about PDF documents with RAG pipeline.
+ AI powered workspace to extract, transform, understand, and ask questions about PDF documents with RAG pipeline.
 </p>
 
 <p align="center">
